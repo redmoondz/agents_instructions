@@ -33,6 +33,10 @@ Project-level CLAUDE.md/AGENTS.md add to these rules and win on conflict.
 
 Tooling constants: package manager `uv`, linter/formatter `ruff`, type checker `pyright`, tests `pytest`, progress `tqdm`.
 
+## Temporary files and cleanup
+
+- Delete all temporary files and other disposable artifacts created during analysis, development, testing, or any other work as soon as they are no longer needed, and always before reporting the task complete. Preserve deliverables, required logs, resumable caches, and pre-existing user files.
+
 ## Long-running and paid (API) scripts
 
 Applies to any script that may run > 1 minute or calls a paid API.
