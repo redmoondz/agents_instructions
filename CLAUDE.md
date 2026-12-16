@@ -13,6 +13,7 @@ Project-level CLAUDE.md/AGENTS.md add to these rules and win on conflict.
 
 - If the task is underspecified, complex, multi-component, or has non-obvious business logic → run the `grill-me` skill before planning or coding.
 - During grilling, ask which files, docs, datasets or examples would help, and read them before continuing.
+- After every `grill-me` interview, create or update two files in the project root before coding: `SPECS.md` with the technical specification (requirements, business rules, architecture, interfaces, constraints, and test-case table), and `PLAN.md` with the goal, acceptance criteria, and final step-by-step implementation plan. Keep both files consistent with decisions made during implementation.
 - The grilling output (business rules + test-case table) is the input for the tests.
 
 ## Development workflow (Python)
@@ -52,6 +53,7 @@ Applies to any script that may run > 1 minute or calls a paid API.
 
 - `/init` or new project: `git init`, `.gitignore` (secrets, `.env*`, `.venv`, `logs/`, caches, data dumps), `uv init`, README, CLAUDE.md with `AGENTS.md` symlinked to it, initial commit.
 - Folder without git: ask once whether to `git init`; respect a "no".
+- Every major update (large feature, cross-cutting refactor, or migration) must use Git: create a dedicated branch before implementation, make incremental commits, review the final diff, and merge into the target branch only after the required tests and quality checks pass. Resolve merge conflicts and verify the merged result before reporting completion.
 - Commit after every significant, verified change (tests + quality gate green) without waiting to be asked. Conventional Commits, English. Never push, force-push or rewrite history without asking.
 
 ## Secrets
